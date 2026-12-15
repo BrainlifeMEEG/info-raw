@@ -37,7 +37,6 @@ from brainlife_utils import (
     add_info_to_product,
     add_raw_info_to_product,
     add_image_to_product,
-    save_figure_with_base64,
     plot_digitized_head_points_3d
 )
 import matplotlib.pyplot as plt
@@ -86,11 +85,10 @@ if positions is not None and np.any(~np.isnan(positions)):
         raw.plot_sensors(show_names=True, axes=ax)
         plt.tight_layout()
         
-        montage_img = save_figure_with_base64(fig, 
-                                              os.path.join('out_figs', 'montage_2d.png'),
-                                              dpi_file=150, dpi_base64=80)
-        add_image_to_product(product_items, 'Channel Montage (2D)', 
-                           base64_data=montage_img)
+        montage_path = os.path.join('out_figs', 'montage_2d.png')
+        fig.savefig(montage_path, dpi=150, bbox_inches='tight')
+        plt.close(fig)
+        add_image_to_product(product_items, 'Channel Montage (2D)', filepath=montage_path)
     except Exception as e:
         add_info_to_product(product_items, f"Could not plot montage: {str(e)}", 'warning')
     
@@ -110,11 +108,10 @@ if positions is not None and np.any(~np.isnan(positions)):
         ax.set_title('3D Electrode Positions')
         fig.tight_layout()
         
-        electrode_img = save_figure_with_base64(fig, 
-                                                os.path.join('out_figs', 'electrodes_3d.png'),
-                                                dpi_file=150, dpi_base64=80)
-        add_image_to_product(product_items, 'Electrode Positions (3D)', 
-                           base64_data=electrode_img)
+        electrode_path = os.path.join('out_figs', 'electrodes_3d.png')
+        fig.savefig(electrode_path, dpi=150, bbox_inches='tight')
+        plt.close(fig)
+        add_image_to_product(product_items, 'Electrode Positions (3D)', filepath=electrode_path)
     except Exception as e:
         add_info_to_product(product_items, f"Could not plot 3D positions: {str(e)}", 'warning')
 else:
